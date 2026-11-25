@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type CartLine = { handle: string; name: string; price: number; image: string; qty: number };
+export type CartLine = { handle: string; name: string; price: number; image: string; pos: string; qty: number };
 type Ctx = {
   lines: CartLine[]; open: boolean; setOpen: (o: boolean) => void;
   add: (l: Omit<CartLine, "qty">, open?: boolean) => void; setQty: (handle: string, qty: number) => void;

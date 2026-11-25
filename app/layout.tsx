@@ -1,41 +1,36 @@
 import type { Metadata } from "next";
-import { Poppins, Barlow_Condensed, DM_Sans } from "next/font/google";
+import { Anton, DM_Sans } from "next/font/google";
 import { CartProvider } from "@/lib/cart";
 import Header from "@/components/Header";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import MotionRoot from "@/components/MotionRoot";
-import SprinkleLayer from "@/components/SprinkleLayer";
-import Loader from "@/components/Loader";
-import { getProducts } from "@/lib/products";
+import TapeGate from "@/components/TapeGate";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["900"], style: ["italic"], variable: "--font-display" });
-const barlow = Barlow_Condensed({ subsets: ["latin"], weight: ["800", "900"], style: ["normal", "italic"], variable: "--font-head" });
-const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-body" });
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
+const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   title: "MixChief | Savory protein powder. Caught adding protein again.",
   description: "Sprinkle-on savory protein powder made with pea protein isolate. 8g protein per 10g serving. No shakes, no new habits.",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const products = await getProducts();
+const gateScript = `try{var q=location.search.indexOf('tape')>-1;if(sessionStorage.getItem('mc-gate')==='1'&&!q){document.documentElement.classList.add('mc-seen')}else{document.documentElement.classList.add('mc-lock')}}catch(e){}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${barlow.variable} ${dm.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('mc-intro')==='1')document.documentElement.classList.add('mc-seen')}catch(e){}" }} />
-      </head>
+    <html lang="en" className={`${anton.variable} ${dm.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: gateScript }} /></head>
       <body>
         <CartProvider>
           <Header />
           <main>{children}</main>
           <Footer />
           <CartDrawer />
-          <SprinkleLayer />
           <MotionRoot />
-          <Loader products={products} />
+          <TapeGate />
         </CartProvider>
       </body>
     </html>

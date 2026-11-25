@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { prefersReduced } from "@/lib/powder";
+const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Smooth scrolling (Lenis driven by GSAP's ticker), scroll reveals and
  *  magnetic buttons, re-wired on every route change. */
@@ -33,8 +33,8 @@ export default function MotionRoot() {
       const idx = Array.from(parent.children).indexOf(el);
       const card = el.dataset.reveal === "card";
       gsap.from(el, {
-        y: card ? 120 : 50, opacity: 0, rotation: card ? (idx % 2 ? 7 : -7) : 0, scale: card ? 0.9 : 1,
-        duration: card ? 1 : 0.8, delay: idx * 0.08, ease: card ? "back.out(1.5)" : "power3.out",
+        y: card ? 90 : 40, opacity: 0, scale: card ? 0.97 : 1,
+        duration: card ? 1 : 0.8, delay: idx * 0.08, ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 90%", once: true },
       });
     });

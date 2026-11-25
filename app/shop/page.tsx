@@ -8,12 +8,11 @@ export default async function Shop() {
   const products = await getProducts();
   return (
     <>
-      <section className="wrap page-head">
-        <p className="eyebrow">Shop</p>
-        <h1 className="head">Pick your pouch</h1>
+      <section className="page-head"><div className="wrap">
+        <p className="eyebrow">Shop</p><h1 className="xl">Pick your pouch</h1>
         <p className="lead">200g of savory protein powder per pouch. Pea protein isolate. Zero shakers.</p>
-      </section>
-      <CautionTape tilt={-1.5} />
+      </div></section>
+      <CautionTape tilt={-1.2} />
       <section className="wrap shop-teaser"><div className="grid">{products.map((p) => <ProductCard key={p.handle} p={p} />)}</div></section>
     </>
   );

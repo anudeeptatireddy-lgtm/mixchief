@@ -2,9 +2,8 @@
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-/** Signature caution tape. Loops endlessly; scrolling speeds it up and skews it
- *  in the scroll direction, then it eases back to its idle crawl. */
-export default function CautionTape({ text = "Caught adding protein again.", tilt = -2, className = "", reverse = false }: { text?: string; tilt?: number; className?: string; reverse?: boolean }) {
+/** Glossy caution tape that crawls along and whips faster as you scroll. */
+export default function CautionTape({ text = "Caught adding protein again.", tilt = -2, reverse = false }: { text?: string; tilt?: number; reverse?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const parts = text.split(/(again\.?)/i);
   const unit = (k: number) => (
@@ -15,25 +14,20 @@ export default function CautionTape({ text = "Caught adding protein again.", til
   );
   useGSAP(() => {
     const track = root.current!.querySelector(".tape-track")!;
-    const loop = gsap.to(track, { xPercent: reverse ? 12.5 : -12.5, duration: 22, ease: "none", repeat: -1 });
     if (reverse) gsap.set(track, { xPercent: -12.5 });
-    const skew = gsap.quickTo(track, "skewX", { duration: 0.5, ease: "power3" });
+    const loop = gsap.to(track, { xPercent: reverse ? 0 : -12.5, duration: 24, ease: "none", repeat: -1 });
     const st = ScrollTrigger.create({
       trigger: root.current, start: "top bottom", end: "bottom top",
       onUpdate: (self) => {
-        const v = self.getVelocity();
-        const boost = gsap.utils.clamp(1, 7, 1 + Math.abs(v) / 400);
-        gsap.to(loop, { timeScale: (v < 0 ? -1 : 1) * boost, duration: 0.2, overwrite: true, onComplete: () => { gsap.to(loop, { timeScale: 1, duration: 1.2, ease: "power2.out" }); } });
-        skew(gsap.utils.clamp(-14, 14, v / -180));
+        const boost = gsap.utils.clamp(1, 6, 1 + Math.abs(self.getVelocity()) / 450);
+        gsap.to(loop, { timeScale: boost, duration: 0.2, overwrite: true, onComplete: () => { gsap.to(loop, { timeScale: 1, duration: 1.2 }); } });
       },
       onToggle: (self) => (self.isActive ? loop.play() : loop.pause()),
     });
-    const settle = () => { skew(0); };
-    ScrollTrigger.addEventListener("scrollEnd", settle);
-    return () => { st.kill(); ScrollTrigger.removeEventListener("scrollEnd", settle); };
+    return () => st.kill();
   }, { scope: root });
   return (
-    <div ref={root} className={`tape ${className}`} style={{ transform: `rotate(${tilt}deg)` }}>
+    <div ref={root} className="tape" style={{ transform: `rotate(${tilt}deg)` }}>
       <div className="tape-track">{[0, 1, 2, 3, 4, 5, 6, 7].map(unit)}</div>
     </div>
   );

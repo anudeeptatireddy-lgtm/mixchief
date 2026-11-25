@@ -9,23 +9,19 @@ export default function CartDrawer() {
     <>
       <div className={`scrim ${open ? "on" : ""}`} onClick={() => setOpen(false)} />
       <aside className={`drawer ${open ? "on" : ""}`} aria-hidden={!open} aria-label="Cart">
-        <div className="drawer-head">
-          <h2>Your stash</h2>
-          <button onClick={() => setOpen(false)} aria-label="Close cart">✕</button>
-        </div>
+        <div className="drawer-head"><h2>Your stash</h2><button onClick={() => setOpen(false)} aria-label="Close cart">✕</button></div>
         {lines.length === 0 ? (
-          <p className="empty">Nothing here yet. The Chief is disappointed. Slightly.</p>
+          <p className="empty">Nothing here yet. The tape is still waiting.</p>
         ) : (
           <ul>
             {lines.map((l) => (
               <li key={l.handle}>
-                <Image src={l.image} alt="" width={64} height={96} />
+                <span className="thumb"><Image src={l.image} alt="" fill sizes="72px" style={{ objectFit: "cover", objectPosition: l.pos }} /></span>
                 <div>
                   <strong>{l.name}</strong>
                   <span>{formatPrice(l.price)} · 200g</span>
                   <div className="qty">
-                    <button onClick={() => setQty(l.handle, l.qty - 1)} aria-label="Less">−</button>
-                    <b>{l.qty}</b>
+                    <button onClick={() => setQty(l.handle, l.qty - 1)} aria-label="Less">−</button><b>{l.qty}</b>
                     <button onClick={() => setQty(l.handle, l.qty + 1)} aria-label="More">+</button>
                   </div>
                 </div>
@@ -36,9 +32,7 @@ export default function CartDrawer() {
         )}
         <div className="drawer-foot">
           <div className="row"><span>Total</span><b>{formatPrice(total)}</b></div>
-          <button className="btn" disabled={lines.length === 0} onClick={() => alert("Checkout connects to Shopify in the final step.")}>
-            Checkout
-          </button>
+          <button className="btn" disabled={lines.length === 0} onClick={() => alert("Checkout connects to Shopify in the final step.")}>Checkout</button>
         </div>
       </aside>
     </>

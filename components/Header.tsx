@@ -12,8 +12,9 @@ export default function Header() {
       </Link>
       <nav>
         <Link href="/shop">Shop</Link>
+        <Link href="/#flavours">Flavours</Link>
         <Link href="/#how">How it works</Link>
-        <Link href="/about">The Chief</Link>
+        <Link href="/about">Our story</Link>
       </nav>
       <button className="cart-btn" onClick={() => setOpen(true)} aria-label={`Open cart, ${count} items`}>
         Cart <span>{count}</span>
