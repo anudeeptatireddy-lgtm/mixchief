@@ -63,9 +63,9 @@ export default function Hero() {
             <circle cx="100" cy="100" r="96" fill="#F4C03B" />
             <g className="hero-badge-ring" style={{ transformOrigin: "100px 100px" }}>
               <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" /></defs>
-              <text fontFamily="var(--head)" fontSize="19" letterSpacing="2.6" fill="#1B0F0B"><textPath href="#ring">MADE WITH PEA PROTEIN ISOLATE ✺ 8G PER 10G ✺</textPath></text>
+              <text fontFamily="var(--head)" fontSize="16" fill="#1B0F0B"><textPath href="#ring" textLength="446" lengthAdjust="spacing">MADE WITH PEA PROTEIN ISOLATE • 8G PER 10G •</textPath></text>
             </g>
-            <text x="100" y="118" textAnchor="middle" fontFamily="var(--head)" fontSize="64" fill="#1B0F0B">8g</text>
+            <text x="100" y="116" textAnchor="middle" fontFamily="var(--head)" fontSize="56" fill="#1B0F0B">8g</text>
           </svg>
         </div>
       </div>

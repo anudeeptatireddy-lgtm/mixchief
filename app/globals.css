@@ -66,7 +66,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero .lead{color:var(--cream);opacity:.95;margin:22px 0 30px}
 .hero-photo{position:relative;justify-self:center;width:min(440px,90%);perspective:1300px}
 .hero-photo-frame{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;transform:rotate(3.5deg);box-shadow:0 60px 90px -25px rgba(50,6,0,.6),0 24px 34px -12px rgba(50,6,0,.45);background:var(--red-deep)}
-.hero-badge{position:absolute;left:-17%;bottom:10%;width:34%;max-width:150px;filter:drop-shadow(0 12px 14px rgba(40,5,0,.4))}
+.hero-badge{position:absolute;left:-19%;bottom:9%;width:40%;max-width:178px;filter:drop-shadow(0 12px 14px rgba(40,5,0,.4))}
 
 /* ---------- tape (marquee) ---------- */
 .tape{background:linear-gradient(180deg,#FFDB55 0%,#F6C230 50%,#E6AB1C 100%);overflow:hidden;position:relative;z-index:6;margin:-22px -40px;padding:14px 0;box-shadow:0 10px 18px rgba(30,15,0,.35),inset 0 2px 0 rgba(255,255,255,.5)}
