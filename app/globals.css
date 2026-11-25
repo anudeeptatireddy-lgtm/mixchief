@@ -38,7 +38,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* ---------- tape gate ---------- */
 .gate{position:fixed;inset:0;z-index:200;overflow:hidden;touch-action:none}
 .gate-fill{position:absolute;inset:0;background:#F2BC2B}
-.strip{position:absolute;border:0;padding:0;background:none;cursor:grab;filter:drop-shadow(0 9px 10px rgba(30,15,0,.5));will-change:transform}
+.strip{--th:clamp(110px,19vh,200px);width:150vmax;height:var(--th);font-size:calc(var(--th)*.5);position:absolute;border:0;padding:0;background:none;cursor:grab;filter:drop-shadow(0 9px 10px rgba(30,15,0,.5));will-change:transform}
+.strip.diag{--th:clamp(100px,17.5vh,184px)}
 .strip:hover{filter:drop-shadow(0 13px 13px rgba(30,15,0,.55)) brightness(1.04)}
 .strip:active{cursor:grabbing}
 .strip-in{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;background:linear-gradient(180deg,#FFDB55 0%,#F6C230 45%,#E6AB1C 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,70,0,.25)}
