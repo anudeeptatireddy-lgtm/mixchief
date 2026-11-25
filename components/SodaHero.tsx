@@ -13,7 +13,7 @@ type Slide = { handle: string; word: string; tag: string; bg: string; pouch: str
 export const SLIDES: Slide[] = [
   { handle: "tandoori", word: "Tandoori", tag: "Smoky", bg: "#B5372B", pouch: "/v3/tandoori-hero.webp", items: ["/v3/g-paneer.webp", "/v3/r-coriander.webp", "/v3/r-greenchilli.webp", "/v3/r-lemon.webp"] },
   { handle: "peri-peri", word: "Peri Peri", tag: "Fiery", bg: "#E0662F", pouch: "/v3/peri-hero.webp", items: ["/v3/g-potatoes.webp", "/v3/r-halfchilli.webp", "/v3/r-redchilli.webp", "/v3/r-garlic.webp"] },
-  { handle: "cheese", word: "Cheese", tag: "Cheesy", bg: "#EDB83C", pouch: "/v3/cheese-hero.webp", items: ["/v3/g-cheese.webp", "/v3/r-cherrytomato.webp", "/v3/g-noodles.webp", "/v3/r-egg.webp"] },
+  { handle: "cheese", word: "Cheese", tag: "Cheesy", bg: "#E3A328", pouch: "/v3/cheese-hero.webp", items: ["/v3/g-cheese.webp", "/v3/r-cherrytomato.webp", "/v3/g-noodles.webp", "/v3/r-egg.webp"] },
 ];
 
 export default function SodaHero({ products }: { products: Product[] }) {

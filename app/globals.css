@@ -284,3 +284,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pm-eq{font-size:.9rem;line-height:1.45;opacity:.92}
 .pm-eq strong{color:var(--mustard)}
 .protein-pop{position:fixed;z-index:320;padding:6px 14px;border-radius:999px;font-family:var(--head);text-transform:uppercase;letter-spacing:.04em;font-size:1rem;pointer-events:none;box-shadow:0 10px 20px rgba(0,0,0,.25);white-space:nowrap}
+/* recipe protein maths */
+.rc-ing figcaption small,.rc-pouch figcaption small{display:block;font-size:.66rem;letter-spacing:.06em;opacity:.65;margin-top:2px}
+.rc-math{display:flex;align-items:flex-end;gap:12px;margin:4px 0 18px;flex-wrap:wrap}
+.rc-math span,.rc-math b{display:flex;flex-direction:column;font-family:var(--head);font-weight:400;font-size:1.9rem;line-height:1}
+.rc-math small{font-family:var(--body);font-weight:700;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.rc-math i{font-style:normal;font-family:var(--head);font-size:1.6rem;opacity:.7;padding-bottom:2px}
+.rc-math b{color:var(--mustard);font-size:2.8rem}
+.rc-math b em{font-style:normal}
+.rc-note{font-size:.72rem;opacity:.7}
+.rc-math b strong{font-weight:400}
