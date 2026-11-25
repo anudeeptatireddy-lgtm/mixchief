@@ -294,3 +294,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 .rc-math b em{font-style:normal}
 .rc-note{font-size:.72rem;opacity:.7}
 .rc-math b strong{font-weight:400}
+/* cart: stash makes */
+.drawer li>div>span.li-total{opacity:1;font-weight:700;color:var(--red-deep)}
+.drawer{overflow-y:auto}
+.drawer>ul{flex:none;overflow:visible}
+.drawer-foot{margin-top:auto;position:sticky;bottom:0;background:var(--cream)}
+.stash-makes{margin:4px 24px 14px;padding:14px 18px;border-radius:16px;border:1.5px solid rgba(27,15,11,.15)}
+.stash-makes .pm-label{color:var(--ink)}
+.stash-makes ul{list-style:none;padding:0;margin:8px 0 0}
+.stash-makes li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border:0}
+.stash-makes li b{font-family:var(--head);font-weight:400;font-size:1.5rem;color:var(--red-deep);min-width:2.2em}
+.stash-makes li span{display:flex;flex-direction:column;font-weight:700}
+.stash-makes li small{font-weight:400;font-size:.8rem;opacity:.7}
+.stash-note{font-size:.72rem;opacity:.6;margin-top:6px}

@@ -4,6 +4,8 @@ import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
+import { MIX_SERVING_PROTEIN, signatureRecipe, withMix } from "@/lib/recipes";
+import type { CartLine } from "@/lib/cart";
 
 const GOAL = 240; // a month of one 8g spoon a day
 const TICKS = [
@@ -41,6 +43,31 @@ function ProteinMeter({ protein }: { protein: number }) {
   );
 }
 
+/** Turns the stash into meals: servings per flavour, shown as that flavour's signature recipe. */
+function StashMakes({ lines }: { lines: CartLine[] }) {
+  const rows = lines.map((l) => {
+    const perPouch = l.protein ?? 40;
+    const servings = (perPouch / MIX_SERVING_PROTEIN) * l.qty;
+    const r = signatureRecipe(l.handle);
+    return { l, servings, r };
+  }).filter((x) => x.r);
+  if (!rows.length) return null;
+  return (
+    <div className="stash-makes">
+      <p className="pm-label">Your stash makes</p>
+      <ul>
+        {rows.map(({ l, servings, r }) => (
+          <li key={l.handle}>
+            <b>{servings}×</b>
+            <span>{r!.name}<small>{withMix(r!)}g protein each, {servings * withMix(r!)}g in all</small></span>
+          </li>
+        ))}
+      </ul>
+      <p className="stash-note">Approx. per serving. {MIX_SERVING_PROTEIN}g of it from MixChief, the rest from the food.</p>
+    </div>
+  );
+}
+
 export default function CartDrawer() {
   const { open, setOpen, lines, setQty, total, protein } = useCart();
   return (
@@ -58,7 +85,8 @@ export default function CartDrawer() {
                 <span className="thumb"><Image src={l.image} alt="" fill sizes="72px" style={{ objectFit: "cover", objectPosition: l.pos }} /></span>
                 <div>
                   <strong>{l.name}</strong>
-                  <span>{formatPrice(l.price)} · {(l.protein ?? 40) * l.qty}g protein</span>
+                  <span>{formatPrice(l.price)} · {(l.protein ?? 40) / MIX_SERVING_PROTEIN} servings × {MIX_SERVING_PROTEIN}g = {l.protein ?? 40}g protein</span>
+                  <span className="li-total">{l.qty} {l.qty === 1 ? "pouch" : "pouches"} = {(l.protein ?? 40) * l.qty}g protein</span>
                   <div className="qty">
                     <button onClick={() => setQty(l.handle, l.qty - 1)} aria-label="Less">−</button><b>{l.qty}</b>
                     <button onClick={() => setQty(l.handle, l.qty + 1)} aria-label="More">+</button>
@@ -69,6 +97,7 @@ export default function CartDrawer() {
             ))}
           </ul>
         )}
+        <StashMakes lines={lines} />
         <div className="drawer-foot">
           <div className="row"><span>Total</span><b>{formatPrice(total)}</b></div>
           <button className="btn" disabled={lines.length === 0} onClick={() => alert("Checkout connects to Shopify in the final step.")}>
