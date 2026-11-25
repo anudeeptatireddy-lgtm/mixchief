@@ -11,9 +11,9 @@ type Slide = { handle: string; word: string; tag: string; bg: string; pouch: str
 // a giant flavour word sits behind, the page recolours, and real ingredients
 // drop in from above and hover.
 export const SLIDES: Slide[] = [
-  { handle: "tandoori", word: "Tandoori", tag: "Smoky", bg: "#B5372B", pouch: "/v3/tandoori-pouch.webp", items: ["/v3/i-paneer.webp", "/v3/i-coriander.webp", "/v3/i-driedchilli.webp", "/v3/i-lemon.webp"] },
-  { handle: "peri-peri", word: "Peri Peri", tag: "Fiery", bg: "#E0662F", pouch: "/v3/peri-pouch.webp", items: ["/v3/i-fries.webp", "/v3/i-greenchilli.webp", "/v3/i-chilli.webp", "/v3/i-garlic.webp"] },
-  { handle: "cheese", word: "Cheese", tag: "Cheesy", bg: "#EDB83C", pouch: "/v3/cheese-pouch.webp", items: ["/v3/i-noodles.webp", "/v3/i-tomato.webp", "/v3/i-pasta.webp", "/v3/i-cheese.webp"] },
+  { handle: "tandoori", word: "Tandoori", tag: "Smoky", bg: "#B5372B", pouch: "/v3/tandoori-pouch.webp", items: ["/v3/r-tomato.webp", "/v3/r-coriander.webp", "/v3/r-greenchilli.webp", "/v3/r-lemon.webp"] },
+  { handle: "peri-peri", word: "Peri Peri", tag: "Fiery", bg: "#E0662F", pouch: "/v3/peri-pouch.webp", items: ["/v3/r-peppers.webp", "/v3/r-halfchilli.webp", "/v3/r-redchilli.webp", "/v3/r-garlic.webp"] },
+  { handle: "cheese", word: "Cheese", tag: "Cheesy", bg: "#EDB83C", pouch: "/v3/cheese-pouch.webp", items: ["/v3/r-cheese.webp", "/v3/r-cherrytomato.webp", "/v3/r-egg.webp", "/v3/r-bread.webp"] },
 ];
 
 export default function SodaHero({ products }: { products: Product[] }) {
@@ -124,7 +124,7 @@ export default function SodaHero({ products }: { products: Product[] }) {
         </div>
         <div className="soda-dots">{SLIDES.map((x, n) => <button key={x.handle} className={n === i ? "on" : ""} onClick={() => user(n)} aria-label={x.word} />)}</div>
       </div>
-      <p className="soda-scroll">Scroll · 12 ways to sneak it in</p>
+      <p className="soda-scroll">Scroll · 7 recipes</p>
     </section>
   );
 }

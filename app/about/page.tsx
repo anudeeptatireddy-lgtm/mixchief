@@ -1,5 +1,4 @@
 import Image from "next/image";
-import CautionTape from "@/components/CautionTape";
 
 export const metadata = { title: "Our story | MixChief" };
 const values = [
@@ -23,7 +22,6 @@ export default function About() {
         </div>
         <div className="about-photo"><Image src="/photos/trio-kitchen.webp" alt="MixChief pouches on a kitchen counter" fill sizes="(max-width: 860px) 92vw, 560px" style={{ objectFit: "cover" }} /></div>
       </div></section>
-      <CautionTape tilt={1.2} />
       <section className="wrap shop-teaser">
         <p className="eyebrow">What we stand for</p><h2 className="xl">The rules of mischief</h2>
         <div className="values">{values.map(([t, d]) => <div key={t} className="value" data-reveal="card"><h3 className="xl sm">{t}</h3><p>{d}</p></div>)}</div>
