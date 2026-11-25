@@ -13,6 +13,7 @@ export type Product = {
   color: string; // flavour colour
   ink: string; // text colour on the flavour colour
   heat: number; // 1-5
+  spice: string[]; // shades of the flavour colour, for the add-to-cart spice trail
   tryOn: string[];
 };
 
@@ -30,7 +31,7 @@ const products: Product[] = [
       { src: "/photos/tandoori-kitchen.webp", pos: "50% 50%", alt: "MixChief Tandoori pouch on a kitchen counter" },
       set, trio,
     ],
-    color: "#A3231A", ink: "#F6EDE0", heat: 3, tryOn: ["Paneer tikka", "Egg bhurji", "Roti rolls", "Curd dip"],
+    color: "#A3231A", ink: "#F6EDE0", heat: 3, spice: ["#A3231A", "#C23A22", "#7E1A12", "#D4562E", "#5C130D"], tryOn: ["Paneer tikka", "Egg bhurji", "Roti rolls", "Curd dip"],
   },
   {
     handle: "peri-peri", name: "Peri Peri", tagline: "The loudest prank in the pouch.",
@@ -38,7 +39,7 @@ const products: Product[] = [
     price: 399, weight: "200g",
     photo: { src: "/photos/peri-peri-orange.webp", pos: "50% 58%", alt: "MixChief Peri Peri pouch with a pile of peri peri powder" },
     gallery: [{ src: "/photos/peri-peri-orange.webp", pos: "50% 58%", alt: "MixChief Peri Peri pouch with a pile of peri peri powder" }, { src: "/photos/trio-kitchen.webp", pos: "51% 50%", alt: "MixChief Peri Peri pouch on a kitchen counter" }, set],
-    color: "#D4501A", ink: "#F6EDE0", heat: 5, tryOn: ["Instant noodles", "Fries", "Popcorn", "Sandwiches"],
+    color: "#D4501A", ink: "#F6EDE0", heat: 5, spice: ["#D4501A", "#E8702A", "#B53C12", "#F08A3C", "#8E2F0F"], tryOn: ["Instant noodles", "Fries", "Popcorn", "Sandwiches"],
   },
   {
     handle: "cheese", name: "Cheese", tagline: "Cheesy. Sneaky. Strong.",
@@ -46,7 +47,7 @@ const products: Product[] = [
     price: 399, weight: "200g",
     photo: { src: "/photos/cheese-yellow.webp", pos: "50% 58%", alt: "MixChief Cheese pouch with a pile of cheese powder" },
     gallery: [{ src: "/photos/cheese-yellow.webp", pos: "50% 58%", alt: "MixChief Cheese pouch with a pile of cheese powder" }, { src: "/photos/trio-kitchen.webp", pos: "100% 50%", alt: "MixChief Cheese pouch on a kitchen counter" }, set],
-    color: "#F2B63A", ink: "#1B0F0B", heat: 2, tryOn: ["Pasta", "Maggi", "Makhana", "Scrambled eggs"],
+    color: "#F2B63A", ink: "#1B0F0B", heat: 2, spice: ["#F2B63A", "#F8CE63", "#E0A024", "#FFE08A", "#CC8E1C"], tryOn: ["Pasta", "Maggi", "Makhana", "Scrambled eggs"],
   },
 ];
 
