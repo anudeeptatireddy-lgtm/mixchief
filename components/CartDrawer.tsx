@@ -1,17 +1,56 @@
 "use client";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { gsap } from "@/lib/gsap";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 
+const GOAL = 240; // a month of one 8g spoon a day
+const TICKS = [
+  { g: 56, label: "1 week" },
+  { g: 112, label: "2 weeks" },
+  { g: 240, label: "1 month" },
+];
+
+/** The stash: a running protein total that counts up as you add pouches,
+ *  a bar toward a month of +8g a day, and what that protein looks like in food. */
+function ProteinMeter({ protein }: { protein: number }) {
+  const num = useRef<HTMLSpanElement>(null);
+  const shown = useRef({ v: protein });
+  useEffect(() => {
+    gsap.to(shown.current, { v: protein, duration: 0.9, ease: "power3.out", onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(shown.current.v)); } });
+  }, [protein]);
+  const pct = Math.min(100, (protein / GOAL) * 100);
+  const days = Math.floor(protein / 8);
+  const eggs = Math.round(protein / 6);
+  const dal = Math.round(protein / 9);
+  return (
+    <div className="pm" aria-live="polite">
+      <p className="pm-label">Protein in your stash</p>
+      <p className="pm-total"><span ref={num}>{protein}</span><small>g</small></p>
+      <div className="pm-bar" role="progressbar" aria-valuemin={0} aria-valuemax={GOAL} aria-valuenow={protein}>
+        <i style={{ width: `${pct}%` }} />
+        {TICKS.map((t) => <b key={t.g} className={protein >= t.g ? "hit" : ""} style={{ left: `${(t.g / GOAL) * 100}%` }}><em>{t.label}</em></b>)}
+      </div>
+      <p className="pm-eq">
+        {protein === 0
+          ? "0g so far. The Chief is disappointed."
+          : <>That&apos;s <strong>{days} days</strong> of +8g a day. About as much protein as <strong>{eggs} eggs</strong> or <strong>{dal} bowls of dal</strong>.</>}
+      </p>
+    </div>
+  );
+}
+
 export default function CartDrawer() {
-  const { open, setOpen, lines, setQty, total } = useCart();
+  const { open, setOpen, lines, setQty, total, protein } = useCart();
   return (
     <>
       <div className={`scrim ${open ? "on" : ""}`} onClick={() => setOpen(false)} />
       <aside className={`drawer ${open ? "on" : ""}`} aria-hidden={!open} aria-label="Cart">
         <div className="drawer-head"><h2>Your stash</h2><button onClick={() => setOpen(false)} aria-label="Close cart">✕</button></div>
+        <ProteinMeter protein={protein} />
         {lines.length === 0 ? (
-          <p className="empty">Nothing here yet. The tape is still waiting.</p>
+          <p className="empty">Nothing here yet. Add a pouch and watch the number climb.</p>
         ) : (
           <ul>
             {lines.map((l) => (
@@ -19,7 +58,7 @@ export default function CartDrawer() {
                 <span className="thumb"><Image src={l.image} alt="" fill sizes="72px" style={{ objectFit: "cover", objectPosition: l.pos }} /></span>
                 <div>
                   <strong>{l.name}</strong>
-                  <span>{formatPrice(l.price)} · 200g</span>
+                  <span>{formatPrice(l.price)} · {(l.protein ?? 40) * l.qty}g protein</span>
                   <div className="qty">
                     <button onClick={() => setQty(l.handle, l.qty - 1)} aria-label="Less">−</button><b>{l.qty}</b>
                     <button onClick={() => setQty(l.handle, l.qty + 1)} aria-label="More">+</button>
@@ -32,7 +71,9 @@ export default function CartDrawer() {
         )}
         <div className="drawer-foot">
           <div className="row"><span>Total</span><b>{formatPrice(total)}</b></div>
-          <button className="btn" disabled={lines.length === 0} onClick={() => alert("Checkout connects to Shopify in the final step.")}>Checkout</button>
+          <button className="btn" disabled={lines.length === 0} onClick={() => alert("Checkout connects to Shopify in the final step.")}>
+            Checkout · {protein}g protein
+          </button>
         </div>
       </aside>
     </>

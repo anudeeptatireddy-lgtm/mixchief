@@ -11,9 +11,9 @@ type Slide = { handle: string; word: string; tag: string; bg: string; pouch: str
 // a giant flavour word sits behind, the page recolours, and real ingredients
 // drop in from above and hover.
 export const SLIDES: Slide[] = [
-  { handle: "tandoori", word: "Tandoori", tag: "Smoky", bg: "#B5372B", pouch: "/v3/tandoori-pouch.webp", items: ["/v3/r-tomato.webp", "/v3/r-coriander.webp", "/v3/r-greenchilli.webp", "/v3/r-lemon.webp"] },
-  { handle: "peri-peri", word: "Peri Peri", tag: "Fiery", bg: "#E0662F", pouch: "/v3/peri-pouch.webp", items: ["/v3/r-peppers.webp", "/v3/r-halfchilli.webp", "/v3/r-redchilli.webp", "/v3/r-garlic.webp"] },
-  { handle: "cheese", word: "Cheese", tag: "Cheesy", bg: "#EDB83C", pouch: "/v3/cheese-pouch.webp", items: ["/v3/r-cheese.webp", "/v3/r-cherrytomato.webp", "/v3/r-egg.webp", "/v3/r-bread.webp"] },
+  { handle: "tandoori", word: "Tandoori", tag: "Smoky", bg: "#B5372B", pouch: "/v3/tandoori-hero.webp", items: ["/v3/g-paneer.webp", "/v3/r-coriander.webp", "/v3/r-greenchilli.webp", "/v3/r-lemon.webp"] },
+  { handle: "peri-peri", word: "Peri Peri", tag: "Fiery", bg: "#E0662F", pouch: "/v3/peri-hero.webp", items: ["/v3/g-potatoes.webp", "/v3/r-halfchilli.webp", "/v3/r-redchilli.webp", "/v3/r-garlic.webp"] },
+  { handle: "cheese", word: "Cheese", tag: "Cheesy", bg: "#EDB83C", pouch: "/v3/cheese-hero.webp", items: ["/v3/g-cheese.webp", "/v3/r-cherrytomato.webp", "/v3/g-noodles.webp", "/v3/r-egg.webp"] },
 ];
 
 export default function SodaHero({ products }: { products: Product[] }) {
@@ -33,7 +33,7 @@ export default function SodaHero({ products }: { products: Product[] }) {
     gsap.set(".soda-group", { autoAlpha: (n: number) => (n === 0 ? 1 : 0) });
     const intro = gsap.timeline({ paused: true })
       .from(".soda-word", { yPercent: 30, opacity: 0, duration: 1, ease: "expo.out" })
-      .from(".soda-pouch", { y: "60vh", rotation: -8, duration: 1.2, ease: "expo.out" }, 0.1)
+      .from(".soda-pouches", { y: "60vh", rotation: -6, duration: 1.2, ease: "expo.out" }, 0.1)
       .from(".soda-group:first-child .soda-item", { y: "-110vh", duration: 1.1, stagger: 0.08, ease: "back.out(1.1)" }, 0.35)
       .from(".soda-ui > *", { y: 30, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out" }, 0.7);
     if (reduce) intro.progress(1);
@@ -60,9 +60,10 @@ export default function SodaHero({ products }: { products: Product[] }) {
     const tl = gsap.timeline({ onComplete: () => { busy.current = false; } });
     // background + label strip slide together, like the can label sliding round
     tl.to(".soda-bgs-track", { xPercent: (-100 / SLIDES.length) * n, duration: 0.9, ease: "power3.inOut" }, 0)
-      .to(".soda-strip", { xPercent: (-100 / SLIDES.length) * n, duration: 0.9, ease: "power3.inOut" }, 0)
-      .fromTo(".soda-gloss", { xPercent: dir > 0 ? -120 : 120 }, { xPercent: dir > 0 ? 120 : -120, duration: 0.9, ease: "power2.inOut" }, 0)
-      .to(".soda-pouch", { keyframes: { rotation: [0, dir * -3, 0], scale: [1, 0.97, 1] }, duration: 0.9, ease: "sine.inOut" }, 0)
+      .to(".soda-pouches-track", { xPercent: (-100 / SLIDES.length) * n, duration: 0.9, ease: "power3.inOut" }, 0)
+      .fromTo(`.soda-pouches-track img:nth-child(${n + 1})`, { rotation: dir * 9, scale: 0.92 }, { rotation: 0, scale: 1, duration: 1.1, ease: "power3.out" }, 0.1)
+      .to(`.soda-pouches-track img:nth-child(${from + 1})`, { rotation: dir * -9, scale: 0.92, duration: 0.6, ease: "power2.in" }, 0)
+      .set(`.soda-pouches-track img:nth-child(${from + 1})`, { rotation: 0, scale: 1 }, 0.95)
       .to(".soda-word", { yPercent: -18, opacity: 0, duration: 0.3, ease: "power2.in" }, 0)
       .add(() => setI(n), 0.3)
       .fromTo(".soda-word", { yPercent: 22, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "expo.out", immediateRender: false }, 0.32)
@@ -100,12 +101,11 @@ export default function SodaHero({ products }: { products: Product[] }) {
         </div>
       ))}
 
-      <div className="soda-pouch" aria-label={`MixChief ${s.word} pouch`}>
-        <div className="soda-strip" style={{ width: `${SLIDES.length * 100}%` }}>
+      <div className="soda-pouches" aria-label={`MixChief ${s.word} pouch`}>
+        <div className="soda-pouches-track" style={{ width: `${SLIDES.length * 100}%` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {SLIDES.map((x) => <img key={x.handle} src={x.pouch} alt="" draggable={false} />)}
         </div>
-        <i className="soda-gloss" />
       </div>
       <i className="soda-shadow" />
 

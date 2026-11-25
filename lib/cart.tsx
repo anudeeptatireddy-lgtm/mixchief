@@ -1,11 +1,11 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type CartLine = { handle: string; name: string; price: number; image: string; pos: string; qty: number };
+export type CartLine = { handle: string; name: string; price: number; image: string; pos: string; protein: number; qty: number };
 type Ctx = {
   lines: CartLine[]; open: boolean; setOpen: (o: boolean) => void;
   add: (l: Omit<CartLine, "qty">, open?: boolean) => void; setQty: (handle: string, qty: number) => void;
-  count: number; total: number;
+  count: number; total: number; protein: number;
 };
 const CartCtx = createContext<Ctx | null>(null);
 
@@ -34,6 +34,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const count = lines.reduce((a, l) => a + l.qty, 0);
   const total = lines.reduce((a, l) => a + l.qty * l.price, 0);
-  return <CartCtx.Provider value={{ lines, open, setOpen, add, setQty, count, total }}>{children}</CartCtx.Provider>;
+  const protein = lines.reduce((a, l) => a + l.qty * (l.protein ?? 40), 0);
+  return <CartCtx.Provider value={{ lines, open, setOpen, add, setQty, count, total, protein }}>{children}</CartCtx.Provider>;
 }
 export const useCart = () => { const c = useContext(CartCtx); if (!c) throw new Error("CartProvider missing"); return c; };

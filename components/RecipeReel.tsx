@@ -10,17 +10,17 @@ type Recipe = {
   line: string; ings: [string, string][]; dish: string;
 };
 
-const T = { pouch: "/v3/tandoori-pouch.webp", tint: "#F3DED4", deep: "#8E1F16" };
-const P = { pouch: "/v3/peri-pouch.webp", tint: "#F8E3D3", deep: "#B23E10" };
-const C = { pouch: "/v3/cheese-pouch.webp", tint: "#F9EFCC", deep: "#8A5E00" };
+const T = { pouch: "/v3/tandoori-hero.webp", tint: "#F3DED4", deep: "#8E1F16" };
+const P = { pouch: "/v3/peri-hero.webp", tint: "#F8E3D3", deep: "#B23E10" };
+const C = { pouch: "/v3/cheese-hero.webp", tint: "#F9EFCC", deep: "#8A5E00" };
 
 const RECIPES: Recipe[] = [
-  { name: "Tandoori Egg Bhurji", handle: "tandoori", flavour: "Tandoori", ...T, line: "Stir a spoonful in just before the eggs set.", ings: [["r-egg", "Eggs"], ["r-onion", "Red onion"], ["r-greenchilli", "Green chilli"], ["r-tomato", "Tomato"]], dish: "/v3/d-bhurji.webp" },
-  { name: "Peri Peri Fries", handle: "peri-peri", flavour: "Peri Peri", ...P, line: "Toss hot fries in a bowl with a spoonful. Shake. Done.", ings: [["r-garlic", "Garlic"], ["r-redchilli", "Dried chillies"], ["r-lemon", "Lemon"], ["r-coriander", "Coriander"]], dish: "/v3/d-fries.webp" },
-  { name: "Cheesy Masala Maggi", handle: "cheese", flavour: "Cheese", ...C, line: "Add it with the tastemaker. Nobody asks why it's better.", ings: [["r-cheese", "Cheese"], ["r-cherrytomato", "Cherry tomatoes"], ["r-greenchilli", "Green chilli"], ["r-coriander", "Coriander"]], dish: "/v3/d-maggi.webp" },
-  { name: "Peri Peri Curd Dip", handle: "peri-peri", flavour: "Peri Peri", ...P, line: "Whisk into hung curd. Serve with anything crunchy.", ings: [["r-cucumber", "Cucumber"], ["r-garlic", "Garlic"], ["r-mint", "Herbs"], ["r-halfchilli", "Red chilli"]], dish: "/v3/d-dip.webp" },
-  { name: "Tandoori Paneer Tikka", handle: "tandoori", flavour: "Tandoori", ...T, line: "Into the marinade with the curd, then onto the grill.", ings: [["r-peppers", "Bell peppers"], ["r-onion", "Red onion"], ["r-lemon", "Lemon"], ["r-coriander", "Coriander"]], dish: "/v3/d-paneer.webp" },
-  { name: "Cheesy Avocado Toast", handle: "cheese", flavour: "Cheese", ...C, line: "Dust it over the avocado while the toast is hot.", ings: [["r-bread", "Sourdough"], ["r-avocado", "Avocado"], ["r-cherrytomato", "Cherry tomatoes"], ["r-halfchilli", "Chilli"]], dish: "/v3/d-toast.webp" },
+  { name: "Tandoori Egg Bhurji", handle: "tandoori", flavour: "Tandoori", ...T, line: "Stir a spoonful in just before the eggs set.", ings: [["r-egg", "Eggs"], ["g-onion", "Red onion"], ["r-greenchilli", "Green chilli"], ["r-tomato", "Tomato"]], dish: "/v3/d-bhurji.webp" },
+  { name: "Peri Peri Fries", handle: "peri-peri", flavour: "Peri Peri", ...P, line: "Toss hot fries in a bowl with a spoonful. Shake. Done.", ings: [["g-potatoes", "Potatoes"], ["r-garlic", "Garlic"], ["r-redchilli", "Dried chillies"], ["r-lemon", "Lemon"]], dish: "/v3/d-fries.webp" },
+  { name: "Cheesy Masala Maggi", handle: "cheese", flavour: "Cheese", ...C, line: "Add it with the tastemaker. Nobody asks why it's better.", ings: [["g-noodles", "Noodles"], ["g-cheese", "Cheddar"], ["r-cherrytomato", "Cherry tomatoes"], ["r-greenchilli", "Green chilli"]], dish: "/v3/d-maggi.webp" },
+  { name: "Peri Peri Curd Dip", handle: "peri-peri", flavour: "Peri Peri", ...P, line: "Whisk into hung curd. Serve with anything crunchy.", ings: [["g-curd", "Hung curd"], ["r-cucumber", "Cucumber"], ["g-mint", "Mint"], ["r-garlic", "Garlic"]], dish: "/v3/d-dip.webp" },
+  { name: "Tandoori Paneer Tikka", handle: "tandoori", flavour: "Tandoori", ...T, line: "Into the marinade with the curd, then onto the grill.", ings: [["g-paneer", "Paneer"], ["r-peppers", "Bell peppers"], ["g-onion", "Red onion"], ["r-lemon", "Lemon"]], dish: "/v3/d-paneer.webp" },
+  { name: "Cheesy Avocado Toast", handle: "cheese", flavour: "Cheese", ...C, line: "Dust it over the avocado while the toast is hot.", ings: [["r-bread", "Sourdough"], ["r-avocado", "Avocado"], ["g-cheese", "Cheddar"], ["r-cherrytomato", "Cherry tomatoes"]], dish: "/v3/d-toast.webp" },
   { name: "Tandoori Dal Tadka", handle: "tandoori", flavour: "Tandoori", ...T, line: "Into the tadka with the garlic. Same dal, stronger.", ings: [["r-lentils", "Red lentils"], ["r-garlic", "Garlic"], ["r-tomato", "Tomato"], ["r-greenchilli", "Green chilli"]], dish: "/v3/d-dal.webp" },
 ];
 

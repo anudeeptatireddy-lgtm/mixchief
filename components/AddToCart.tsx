@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { spice } from "@/lib/trail";
 import { useCart } from "@/lib/cart";
-import type { Product } from "@/lib/products";
+import { proteinPerPouch, type Product } from "@/lib/products";
 
 const shade = (hex: string, amt: number) => {
   const n = parseInt(hex.slice(1), 16);
@@ -42,7 +42,7 @@ export default function AddToCart({ p, label = "Add to stash", className = "btn"
 
   const onClick = () => {
     const cart = document.querySelector<HTMLElement>(".cart-btn");
-    add({ handle: p.handle, name: p.name, price: p.price, image: p.photo.src, pos: p.photo.pos }, false);
+    add({ handle: p.handle, name: p.name, price: p.price, image: p.photo.src, pos: p.photo.pos, protein: proteinPerPouch(p) }, false);
     if (!cart || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setOpen(true); return; }
 
     const a = btn.current!.getBoundingClientRect(), b = cart.getBoundingClientRect();
@@ -80,6 +80,13 @@ export default function AddToCart({ p, label = "Add to stash", className = "btn"
         spice(ex, ey, { count: 90, colors: p.spice, vy: -60, spread: 420, size: 2.6, life: 0.9, dust: 0.2 });
         gsap.fromTo(cart, { scale: 1 }, { scale: 1.16, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" });
         gsap.fromTo(cart.querySelector("span"), { scale: 1.9, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.7, ease: "elastic.out(1,0.4)" });
+        const pop = document.createElement("div");
+        pop.className = "protein-pop"; pop.textContent = `+${proteinPerPouch(p)}g protein`;
+        Object.assign(pop.style, { left: `${b.left + b.width / 2}px`, top: `${b.bottom + 8}px`, background: p.color, color: p.ink });
+        document.body.appendChild(pop);
+        gsap.timeline({ onComplete: () => pop.remove() })
+          .fromTo(pop, { xPercent: -50, y: -10, opacity: 0, scale: 0.6 }, { y: 6, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" })
+          .to(pop, { y: 26, opacity: 0, duration: 0.5, ease: "power2.in" }, "+=0.9");
       }, 1.2)
       .add(() => setOpen(true), 1.7);
   };
