@@ -1,24 +1,18 @@
 import { getProducts } from "@/lib/products";
-import Hero from "@/components/Hero";
+import SodaHero from "@/components/SodaHero";
+import UsesScroll from "@/components/UsesScroll";
 import Marquee from "@/components/Marquee";
-import Statement from "@/components/Statement";
-import FlavourStack from "@/components/FlavourStack";
-import Proof from "@/components/Proof";
-import Sneak from "@/components/Sneak";
 import ProductCard from "@/components/ProductCard";
 
-const ticker = ["8g protein per 10g serving", "Pea protein isolate", "No shakers", "Same khana, extra gains", "Just sprinkle"];
+const ticker = ["8g protein per 10g serving", "Pea protein isolate", "Dips", "Chips", "Eggs", "Maggi", "Paratha", "No shakers"];
 
 export default async function Home() {
   const products = await getProducts();
   return (
     <>
-      <Hero />
+      <SodaHero products={products} />
       <Marquee items={ticker} />
-      <Statement />
-      <FlavourStack products={products} />
-      <Proof />
-      <Sneak />
+      <UsesScroll />
       <section className="wrap shop-teaser" id="shop">
         <p className="eyebrow">Shop</p>
         <h2 className="xl">Pick your pouch</h2>
