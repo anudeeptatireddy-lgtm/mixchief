@@ -307,3 +307,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .stash-makes li span{display:flex;flex-direction:column;font-weight:700}
 .stash-makes li small{font-weight:400;font-size:.8rem;opacity:.7}
 .stash-note{font-size:.72rem;opacity:.6;margin-top:6px}
+
+/* cart footer: protein ordered + food equivalents, always visible */
+.foot-protein{padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--cream)}
+.foot-protein p{font-size:.95rem}
+.foot-protein p b{font-family:var(--head);font-weight:400;font-size:1.8rem;color:var(--mustard);margin-right:6px}
+.foot-protein ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:8px 0 6px;overflow:visible;flex:none}
+.foot-protein li{display:block;padding:5px 10px;border:1px solid rgba(255,255,255,.25);border-radius:99px;font-size:.82rem}
+.foot-protein li b{color:var(--mustard)}
+.foot-protein small{font-size:.72rem;opacity:.65}

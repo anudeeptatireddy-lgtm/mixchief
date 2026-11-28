@@ -99,6 +99,17 @@ export default function CartDrawer() {
         )}
         <StashMakes lines={lines} />
         <div className="drawer-foot">
+          {protein > 0 && (
+            <div className="foot-protein" aria-live="polite">
+              <p><b>{protein}g</b> protein in this order</p>
+              <ul>
+                <li><b>{Math.round(protein / 6)}</b> eggs</li>
+                <li><b>{Math.round((protein / 18) * 100)}g</b> paneer</li>
+                <li><b>{Math.round(protein / 9)}</b> bowls of dal</li>
+              </ul>
+              <small>That is what the MixChief in your cart adds, on top of your food.</small>
+            </div>
+          )}
           <div className="row"><span>Total</span><b>{formatPrice(total)}</b></div>
           <button className="btn" disabled={lines.length === 0} onClick={() => alert("Checkout connects to Shopify in the final step.")}>
             Checkout · {protein}g protein
